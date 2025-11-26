@@ -415,10 +415,10 @@ func (p *TextParser) startLabelValue() stateFn {
 	if p.currentMF.GetType() == dto.MetricType_SUMMARY {
 		if p.currentLabelPair.GetName() == model.QuantileLabel {
 			if p.currentQuantile, p.err = parseFloat(p.currentLabelPair.GetValue()); p.err != nil {
-				// Create a more helpful error message.
-				p.parseError(fmt.Sprintf("expected float as value for 'quantile' label, got %q", p.currentLabelPair.GetValue()))
-				p.currentLabelPairs = nil
-				return nil
+				p.currentLabels[p.currentLabelPair.GetName()] = p.currentLabelPair.GetValue()
+				p.currentQuantile = math.NaN()
+				p.err = nil
+				p.currentLabelPairs = append(p.currentLabelPairs, p.currentLabelPair)
 			}
 		} else {
 			p.currentLabels[p.currentLabelPair.GetName()] = p.currentLabelPair.GetValue()
