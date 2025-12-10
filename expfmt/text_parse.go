@@ -521,6 +521,8 @@ func (p *TextParser) readingValue() stateFn {
 					Value:    proto.Float64(value),
 				},
 			)
+		default:
+			p.currentMetric.Gauge = &dto.Gauge{Value: proto.Float64(value)}
 		}
 	case dto.MetricType_HISTOGRAM:
 		// *sigh*
@@ -540,6 +542,8 @@ func (p *TextParser) readingValue() stateFn {
 					CumulativeCount: proto.Uint64(uint64(value)),
 				},
 			)
+		default:
+			p.currentMetric.Gauge = &dto.Gauge{Value: proto.Float64(value)}
 		}
 	default:
 		p.err = fmt.Errorf("unexpected type for metric name %q", p.currentMF.GetName())
